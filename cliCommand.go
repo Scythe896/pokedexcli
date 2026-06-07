@@ -11,17 +11,19 @@ type cliCommand struct {
 	callback    func() error
 }
 
-var commands = map[string]cliCommand{
-	"exit": {
-		name:        "exit",
-		description: "Exit the Pokedex",
-		callback:    commandExit,
-	},
-	"help": {
-		name:        "help",
-		description: "Displays a help message",
-		callback:    commandHelp,
-	},
+func getCommands() map[string]cliCommand {
+	return map[string]cliCommand{
+		"exit": {
+			name:        "exit",
+			description: "Exit the Pokedex",
+			callback:    commandExit,
+		},
+		"help": {
+			name:        "help",
+			description: "Displays a help message",
+			callback:    commandHelp,
+		},
+	}
 }
 
 func commandExit() error {
@@ -32,10 +34,9 @@ func commandExit() error {
 
 func commandHelp() error {
 	fmt.Println("Welcome to the Pokedex!\nUsage:\n")
-	//for _, c := range commands {
-	//	fmt.Printf("%s: %s", c.name, c.description)
-	//}
-	fmt.Println("exit: Exit the Pokedex")
-	fmt.Println("help: Displays a help message")
+	commands := getCommands()
+	for _, c := range commands {
+		fmt.Printf("%s: %s\n", c.name, c.description)
+	}
 	return nil
 }
